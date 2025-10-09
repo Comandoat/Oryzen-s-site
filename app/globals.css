@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Palette principale */
+  --beige-primary: #DDD0C8;
+  --beige-light: #E8DDD6;
+  --beige-dark: #C7B8A8;
+  
+  --dark-primary: #323232;
+  --dark-light: #4A4A4A;
+  --dark-lighter: #6B6B6B;
+  
+  /* Couleurs fonctionnelles */
+  --white: #FFFFFF;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  
+  /* Dégradés subtils */
+  --gradient-beige: linear-gradient(135deg, var(--beige-light) 0%, var(--beige-primary) 100%);
+  --gradient-dark: linear-gradient(135deg, var(--dark-primary) 0%, var(--dark-light) 100%);
+}
+
+@layer base {
+  * {
+    @apply border-beige-dark;
+  }
+  
+  body {
+    @apply bg-white text-dark-primary antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-dark-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-dark-primary text-beige-primary px-6 py-3 rounded-md hover:bg-dark-light transition-colors duration-300 font-medium;
+  }
+  
+  .btn-secondary {
+    @apply bg-beige-primary text-dark-primary px-6 py-3 rounded-md hover:bg-beige-light transition-colors duration-300 font-medium;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-dark-primary text-dark-primary px-6 py-3 rounded-md hover:bg-dark-primary hover:text-beige-primary transition-all duration-300 font-medium;
+  }
+  
+  .hero-section {
+    @apply bg-gradient-to-br from-beige-light to-beige-primary text-dark-primary;
+  }
+  
+  .card-container {
+    @apply bg-white border border-beige-dark rounded-lg p-6 hover:shadow-lg transition-all duration-300;
+  }
+  
+  .section-padding {
+    @apply py-16 px-4 md:py-24 md:px-6 lg:py-32 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
